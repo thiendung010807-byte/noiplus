@@ -117,3 +117,42 @@ dialog[open]{animation:dialog-enter 230ms cubic-bezier(.2,.75,.25,1) both}dialog
 @media(max-width:700px){.schedule-layout .week-grid:not(.single-day) .class-block{font-size:10.5px;line-height:1.17;padding:3px 2px}.schedule-layout .week-grid:not(.single-day) .class-block span,.schedule-layout .week-grid:not(.single-day) .class-block small{font-size:9px}.schedule-layout .week-grid.single-day .class-block{font-size:14px}.schedule-layout .week-grid.single-day .class-block span,.schedule-layout .week-grid.single-day .class-block small{font-size:12px}}
 
 body[data-mode=login] .shell,body[data-mode=login] .sidebar,body[data-mode=login] .mobile-nav{display:none!important}#loginGate{min-height:100dvh;display:grid;place-items:center;padding:24px;max-width:none}#loginGate a.btn{display:block;text-decoration:none;margin-top:12px}#cloud-conflict{padding:10px;border:1px solid var(--line);border-radius:12px}
+
+/* v5.2 – stable viewport controls, Safari native date/time sizing and compact forms */
+:root{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#main:focus,#main:focus-visible,.modal-head h2:focus,.modal-head h2:focus-visible{outline:none}
+body:not([data-mode=app]) #floatingAction{display:none!important}
+#floatingAction{position:fixed;z-index:9;transform:none;transition:background-color .16s ease,opacity .16s ease}
+#floatingAction:active{transform:none;opacity:.85}
+/* Only content moves, never the fixed action or navigation. */
+.shell{overflow-x:clip;min-width:0}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px 10px}
+.form-grid>*,.field,form{min-inline-size:0;max-inline-size:100%}
+.field{display:flex;min-width:0;gap:6px;line-height:1.35;overflow-wrap:anywhere}
+.field input,.field select,.field textarea{display:block;box-sizing:border-box;width:100%;inline-size:100%;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;margin:0;font-weight:500;line-height:1.25;color:var(--ink);font-size:16px;padding:10px;min-height:44px}
+.field select{overflow:hidden;text-overflow:ellipsis}
+.field input[type=date],.field input[type=time],.field input[type=datetime-local],.field input[type=month]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;height:44px;min-height:44px;text-align:left;overflow:hidden}
+.field input::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0;padding:0;min-height:1.25em}
+.field input::-webkit-datetime-edit{display:block;min-width:0;max-width:100%;padding:0;overflow:hidden}
+.field input::-webkit-datetime-edit-fields-wrapper{padding:0;min-width:0}
+.field input::-webkit-calendar-picker-indicator{margin:0;padding:0;flex-shrink:0}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+#modal:not(.note-editor){width:min(500px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)));margin:auto;overflow:auto;overscroll-behavior:contain;border-radius:20px}
+#modalContent{min-width:0;max-width:100%;overflow-x:hidden;padding:16px}
+.modal-head{align-items:center;margin-bottom:14px}.modal-head h2{font-size:18px;line-height:1.25}
+.close{display:grid;place-items:center;appearance:none;-webkit-appearance:none;color:var(--muted);background:#f4eee8;border:0;padding:0;min-width:34px;width:34px;height:34px;flex:0 0 34px;line-height:1}.close svg{width:19px;height:19px}.close:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.form-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
+#modal form>.btn[type=submit]{display:block;margin:16px 0 0 auto;max-width:100%;white-space:normal}
+#modal form>.field+.field{margin-top:10px}
+#modal form>.callout{margin-top:10px}
+/* Avoid Safari top-layer artifacts from discrete display/overlay transitions. */
+dialog{transition:none;transform:none;opacity:1}dialog[open]{animation:np-dialog-in 200ms cubic-bezier(.2,.75,.25,1) both;transform:none}dialog[open]::backdrop{animation:backdrop-enter 160ms ease both;transition:none;opacity:1}dialog.note-editor[open]{animation:editor-enter 220ms cubic-bezier(.2,.75,.25,1) both}
+@keyframes np-dialog-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#loginGate .google-button{background:white;color:var(--ink);border:1px solid var(--line);min-height:46px;display:flex;align-items:center;justify-content:center;margin:18px 0 0;font-size:14px}#google-restart{margin-top:10px}#login-status:empty{display:none}
+#splash{transition:opacity 250ms ease}#splash img{animation:splash-in 400ms cubic-bezier(.22,.72,.2,1) both}
+@media(max-width:700px){#modalContent{padding:15px}.field{font-size:12px}.modal-head h2{font-size:17px}.field input,.field select,.field textarea{font-size:16px}.form-grid{gap:11px 9px}}
+@media(max-width:340px){#modalContent{padding:12px}.form-grid{gap:10px 7px}.field input,.field select{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog.note-editor[open],dialog[open]::backdrop,#splash img{animation:none!important}#splash{transition:none!important}}
+
+#modal:not(.note-editor) #modalContent{overflow:visible}

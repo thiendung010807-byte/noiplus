@@ -1,12 +1,12 @@
 {
   "name": "noiplus",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "npx vercel dev",
     "test": "node --test",
-    "build": "node --check public/app.js && node --check api/gateway.js && node --check lib/backend.js"
+    "build": "node --check public/app.js && node --check api/gateway.js && node --check lib/backend.js && node --check public/auth-done.js"
   },
   "dependencies": {
     "web-push": "^3.6.7"

@@ -1,0 +1,1 @@
+if(new URLSearchParams(location.search).has('error')){document.querySelector('h1').textContent='Chưa đăng nhập';document.querySelector('.install-card p').textContent='Quay lại NỘI+ và chọn Đăng nhập lại.'}else{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){location.replace('/')}else{try{window.close()}catch{}}}

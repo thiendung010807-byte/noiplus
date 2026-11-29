@@ -1,4 +1,4 @@
-# NỘI+ 5.1 – Vercel Edition
+# NỘI+ 5.2 – Vercel Edition
 
 Bản chuyển đổi từ NỘI+ v5. Giữ giao diện compact, animation, PWA-only, splash, onboarding, GPA NEU/HUST, deadline, thời khóa biểu, chi tiêu, ghi chú, Pomodoro và Coming soon. Đăng nhập Google là bắt buộc khi sử dụng app đã cài lần đầu. Phiên đã đăng nhập có cache cục bộ để dùng offline.
 
@@ -40,7 +40,7 @@ Tài liệu chính thức:
 3. Dán hai giá trị vào Authentication → Google tại Supabase; Save. Nếu Google consent screen ở Testing, thêm các email dùng thử (bao gồm 23 thành viên khi thử); khi phát hành, chuyển Production theo yêu cầu Google và hoàn thành các bước xác minh nếu console yêu cầu.
 4. Supabase Authentication → URL Configuration (làm sau khi có domain Vercel): Site URL `https://YOUR-PROJECT.vercel.app`; Redirect URLs thêm `https://YOUR-PROJECT.vercel.app/auth/callback/*`. Chỉ thêm wildcard cho đúng đường dẫn callback trên đúng domain production; không thêm wildcard toàn bộ Internet.
 
-Luồng đăng nhập có một bước "Tiếp tục với Google". PWA giữ PKCE verifier và mã bí mật phiên trên thiết bị. Google chuyển về Supabase, rồi callback Vercel lưu authorization code có hạn 10 phút; mở lại icon NỘI+ để hoàn tất. Không đưa access token/refresh token vào URL callback. Nếu quay lại Safari thấy hướng dẫn cài, mở icon NỘI+ thay vì tiếp tục trong tab Safari. Đây là luồng cần thử trên iOS/Android thật.
+Luồng đăng nhập chuẩn bị sẵn liên kết Google khi màn hình đăng nhập hiện ra; chỉ bấm "Đăng nhập Google" một lần để mở Google. Nếu iOS mở Safari riêng, hãy trở về icon NỘI+ sau khi chọn tài khoản. Callback thử đóng tab hoặc quay về app khi trình duyệt cho phép; không đảm bảo tự quay về trên mọi iOS. PWA giữ PKCE verifier và mã bí mật phiên trên thiết bị. Google chuyển về Supabase, rồi callback Vercel lưu authorization code có hạn 10 phút; mở lại icon NỘI+ để hoàn tất. Không đưa access token/refresh token vào URL callback. Nếu quay lại Safari thấy hướng dẫn cài, mở icon NỘI+ thay vì tiếp tục trong tab Safari. Đây là luồng cần thử trên iOS/Android thật.
 
 ## 5. Vercel
 
@@ -48,7 +48,7 @@ Luồng đăng nhập có một bước "Tiếp tục với Google". PWA giữ P
    ```sh
    git init
    git add .
-   git commit -m "NỘI+ 5.1 Vercel Edition"
+   git commit -m "NỘI+ 5.2 Vercel Edition"
    git branch -M main
    git remote add origin https://github.com/YOUR_ACCOUNT/YOUR_REPO.git
    git push -u origin main
@@ -103,7 +103,7 @@ Luồng đăng nhập có một bước "Tiếp tục với Google". PWA giữ P
 - Đăng nhập tài khoản khác C trên thiết bị riêng; không được thấy dữ liệu A. SQL Admin có thể kiểm tra `np_state` có hai user_id. Thử request API thiếu bearer phải 401. Dùng tài khoản A/B kiểm tra RLS trực tiếp nếu có kỹ năng test REST.
 - Trong Cá nhân gửi thông báo thử. Tạo deadline nhắc sau 2–3 phút, đóng app/khóa máy; chờ cron và push. Thử nhắc lớp, digest, chi tiêu, timer. Nếu không nhận, kiểm tra quyền hệ điều hành, Focus/Do Not Disturb, VAPID, cron logs; thời gian nhận có thể trễ.
 - Tắt mạng rồi mở lại PWA đã đăng nhập; cache vẫn dùng được. Kiểm tra đăng xuất (cần online, không cho đăng xuất nếu còn thay đổi chưa đồng bộ); đăng nhập lại khi token hết hạn bằng nút Cá nhân → Đăng nhập lại, dùng đúng Google cũ.
-- Chạy thử trên ít nhất hai điện thoại thật trước khi gửi link 23 người. Kiểm tra privacy notice và sự đồng ý lưu dữ liệu cloud. Nếu dữ liệu quá giới hạn, xuất JSON, giảm ảnh. Không coi v5.1 là đã được chứng nhận production khi chưa kiểm tra thật.
+- Chạy thử trên ít nhất hai điện thoại thật trước khi gửi link 23 người. Kiểm tra privacy notice và sự đồng ý lưu dữ liệu cloud. Nếu dữ liệu quá giới hạn, xuất JSON, giảm ảnh. Không coi v5.2 là đã được chứng nhận production khi chưa kiểm tra thật.
 
 ## 8. Nâng cấp dữ liệu cũ
 
@@ -119,6 +119,16 @@ npm test
 npx vercel dev
 ```
 
-`server.mjs` là máy chủ v5 giữ lại chỉ để chạy hồi quy (legacy HTTP smoke test), **không dùng để chạy production 5.1**. Bản Vercel dùng `api/gateway.js`. `npm start` gọi `npx vercel dev`. Không có mock đăng nhập production, không bật chế độ bypass PWA. Để cập nhật: push lên GitHub → Vercel tự deploy. Giữ domain, Supabase project, VAPID key; backup trước khi đổi schema. Dữ liệu cá nhân thuộc Supabase, browser cache không phải bản backup duy nhất.
+`server.mjs` là máy chủ v5 giữ lại chỉ để chạy hồi quy (legacy HTTP smoke test), **không dùng để chạy production 5.2**. Bản Vercel dùng `api/gateway.js`. `npm start` gọi `npx vercel dev`. Không có mock đăng nhập production, không bật chế độ bypass PWA. Để cập nhật: push lên GitHub → Vercel tự deploy. Giữ domain, Supabase project, VAPID key; backup trước khi đổi schema. Dữ liệu cá nhân thuộc Supabase, browser cache không phải bản backup duy nhất.
 
 Kiểm thử trong môi trường bàn giao: `npm run build`, 18/18 bài Node test (11 hồi quy, 7 bài mới gồm API giả lập, snapshot, SQL/config hooks). Chưa có tài khoản Vercel/Supabase/Google thật, chưa thực thi SQL trong PostgreSQL thật hoặc thử OAuth/PWA/Web Push trên thiết bị thật, chưa kiểm chứng routing deploy. `web-push` cần `npm install` trên môi trường có mạng. Chi phí mục tiêu 0đ/tháng trong hạn mức và điều khoản miễn phí; không cam kết không phát sinh phí, độ sẵn sàng hay thời gian thông báo. Xem TEST-RESULTS.txt.
+
+## Cập nhật v5.2 từ v5.1
+
+- Giữ nguyên 8 biến môi trường, Supabase schema/Cron, domain và khóa VAPID. Không chạy lại SQL. Sao lưu JSON và kiểm tra trạng thái cloud trước khi cập nhật.
+- Form dùng cột `minmax(0,1fr)` và ràng buộc kích thước trường ngày/giờ Safari; ngày bắt đầu/kết thúc ở hàng riêng. Nút đóng có SVG màu trung tính và tiêu đề dialog nhận focus thay cho nút đóng. Bỏ transition discrete top-layer gây nghi ngờ artifact Safari. Vẫn giữ focus-visible cho thao tác bàn phím.
+- FAB dùng một phần tử nằm ngoài `#main`, không đi theo transform chuyển trang.
+- Splash tối thiểu 1100 ms + fade 250 ms, không hiển thị lại nếu chỉ tiếp tục từ nền mà không reload.
+- Google OAuth giữ nguyên PKCE/kiểm tra proof. Chuẩn bị link tự động, polling sau khi người dùng mở Google, thiết lập tên/trường một bước; hướng dẫn đầy đủ vẫn trong Cá nhân.
+- Sau khi push GitHub và Vercel Ready, đóng app, mở lại khi có mạng; nếu vẫn dùng cache cũ, mở lại lần nữa để Service Worker `noiplus-v52` kiểm soát. Không gỡ app hoặc xóa dữ liệu nếu chưa sao lưu/đồng bộ.
+- Kiểm tra trên iPhone thật: mở/đóng form deadline nhiều lần, nhập ngày/giờ, chuyển Deadline ↔ Lịch học nhanh, thử các popup cài đặt và xác nhận nút + đứng yên. Kiểm tra đăng nhập Google từ một tài khoản thử nghiệm, quay lại app, chọn trường, cấp quyền thông báo và đồng bộ.
