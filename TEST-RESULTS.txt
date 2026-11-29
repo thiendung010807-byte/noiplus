@@ -1,0 +1,122 @@
+
+> noiplus@5.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: manifest, icons, offline assets
+ok 1 - manifest, icons, offline assets
+  ---
+  duration_ms: 1.066593
+  type: 'test'
+  ...
+# Subtest: client render logic and GPA conversion
+ok 2 - client render logic and GPA conversion
+  ---
+  duration_ms: 21.962932
+  type: 'test'
+  ...
+# Subtest: HTTP server and API validation
+ok 3 - HTTP server and API validation
+  ---
+  duration_ms: 177.421837
+  type: 'test'
+  ...
+# Subtest: V2 school rules, exclusion, day budgets, recurring job scheduling and note escape
+ok 4 - V2 school rules, exclusion, day budgets, recurring job scheduling and note escape
+  ---
+  duration_ms: 3.254963
+  type: 'test'
+  ...
+# Subtest: V3 recurrence, 24-hour layout and chronological daily digest
+ok 5 - V3 recurrence, 24-hour layout and chronological daily digest
+  ---
+  duration_ms: 5.733748
+  type: 'test'
+  ...
+# Subtest: V3 pinned notes, folder filtering, image and backup validation
+ok 6 - V3 pinned notes, folder filtering, image and backup validation
+  ---
+  duration_ms: 1.960497
+  type: 'test'
+  ...
+# Subtest: V3 category totals and savings contribution history
+ok 7 - V3 category totals and savings contribution history
+  ---
+  duration_ms: 2.658957
+  type: 'test'
+  ...
+# Subtest: V4 calendar date selection, day/week switching and return to today
+ok 8 - V4 calendar date selection, day/week switching and return to today
+  ---
+  duration_ms: 3.065568
+  type: 'test'
+  ...
+# Subtest: V4 real handler logic: swipe, picker, confirmation and filter centering
+ok 9 - V4 real handler logic: swipe, picker, confirmation and filter centering
+  ---
+  duration_ms: 8.350151
+  type: 'test'
+  ...
+# Subtest: V5 installation gate and permission state
+ok 10 - V5 installation gate and permission state
+  ---
+  duration_ms: 2.126316
+  type: 'test'
+  ...
+# Subtest: V5 motion, reminders and compact UI hooks
+ok 11 - V5 motion, reminders and compact UI hooks
+  ---
+  duration_ms: 0.599001
+  type: 'test'
+  ...
+# Subtest: Google PKCE start and callback: server stores proof hash, callback has no token
+ok 12 - Google PKCE start and callback: server stores proof hash, callback has no token
+  ---
+  duration_ms: 20.316678
+  type: 'test'
+  ...
+# Subtest: OAuth polling rejects wrong proof and exchanges code only with verifier
+ok 13 - OAuth polling rejects wrong proof and exchanges code only with verifier
+  ---
+  duration_ms: 2.401169
+  type: 'test'
+  ...
+# Subtest: Cloud data uses the user JWT, not service role; stale write returns 409
+ok 14 - Cloud data uses the user JWT, not service role; stale write returns 409
+  ---
+  duration_ms: 2.818276
+  type: 'test'
+  ...
+# Subtest: API rejects missing authentication, cross-origin writes and bad cron secret
+ok 15 - API rejects missing authentication, cross-origin writes and bad cron secret
+  ---
+  duration_ms: 0.455505
+  type: 'test'
+  ...
+# Subtest: Push sync validates user and device, sanitizes future jobs and passes cloud revision
+ok 16 - Push sync validates user and device, sanitizes future jobs and passes cloud revision
+  ---
+  duration_ms: 1.539204
+  type: 'test'
+  ...
+# Subtest: Client snapshot excludes tokens, subscriptions and per-device running timer
+ok 17 - Client snapshot excludes tokens, subscriptions and per-device running timer
+  ---
+  duration_ms: 4.380264
+  type: 'test'
+  ...
+# Subtest: Deploy configuration and SQL security hooks
+ok 18 - Deploy configuration and SQL security hooks
+  ---
+  duration_ms: 0.797328
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 293.374312

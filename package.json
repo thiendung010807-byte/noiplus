@@ -1,0 +1,17 @@
+{
+  "name": "noiplus",
+  "version": "5.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx vercel dev",
+    "test": "node --test",
+    "build": "node --check public/app.js && node --check api/gateway.js && node --check lib/backend.js"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
