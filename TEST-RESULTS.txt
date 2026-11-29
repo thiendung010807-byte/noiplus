@@ -1,148 +1,188 @@
 
-> noiplus@5.2.0 test
+> noiplus@5.3.0 test
 > node --test
 
 TAP version 13
 # Subtest: v5.2 FAB remains a single stable element outside animated main
 ok 1 - v5.2 FAB remains a single stable element outside animated main
   ---
-  duration_ms: 4.213282
+  duration_ms: 8.066212
   type: 'test'
   ...
 # Subtest: v5.2 splash waits at least 1100ms and does not schedule twice
 ok 2 - v5.2 splash waits at least 1100ms and does not schedule twice
   ---
-  duration_ms: 1.329238
+  duration_ms: 2.667689
   type: 'test'
   ...
 # Subtest: v5.2 prepares OAuth URL before the first tap and retains PKCE
 ok 3 - v5.2 prepares OAuth URL before the first tap and retains PKCE
   ---
-  duration_ms: 6.864236
+  duration_ms: 8.569618
   type: 'test'
   ...
 # Subtest: v5.2 modal and form CSS guard rails, cache and first setup
 ok 4 - v5.2 modal and form CSS guard rails, cache and first setup
   ---
-  duration_ms: 0.83178
+  duration_ms: 1.225702
   type: 'test'
   ...
 # Subtest: manifest, icons, offline assets
 ok 5 - manifest, icons, offline assets
   ---
-  duration_ms: 1.049678
+  duration_ms: 1.065301
   type: 'test'
   ...
 # Subtest: client render logic and GPA conversion
 ok 6 - client render logic and GPA conversion
   ---
-  duration_ms: 22.588545
+  duration_ms: 26.972014
   type: 'test'
   ...
 # Subtest: HTTP server and API validation
 ok 7 - HTTP server and API validation
   ---
-  duration_ms: 184.821403
+  duration_ms: 172.239876
   type: 'test'
   ...
 # Subtest: V2 school rules, exclusion, day budgets, recurring job scheduling and note escape
 ok 8 - V2 school rules, exclusion, day budgets, recurring job scheduling and note escape
   ---
-  duration_ms: 6.246397
+  duration_ms: 4.546883
   type: 'test'
   ...
 # Subtest: V3 recurrence, 24-hour layout and chronological daily digest
 ok 9 - V3 recurrence, 24-hour layout and chronological daily digest
   ---
-  duration_ms: 9.749921
+  duration_ms: 7.733051
   type: 'test'
   ...
 # Subtest: V3 pinned notes, folder filtering, image and backup validation
 ok 10 - V3 pinned notes, folder filtering, image and backup validation
   ---
-  duration_ms: 3.992029
+  duration_ms: 3.797106
   type: 'test'
   ...
 # Subtest: V3 category totals and savings contribution history
 ok 11 - V3 category totals and savings contribution history
   ---
-  duration_ms: 4.097808
+  duration_ms: 2.922292
   type: 'test'
   ...
 # Subtest: V4 calendar date selection, day/week switching and return to today
 ok 12 - V4 calendar date selection, day/week switching and return to today
   ---
-  duration_ms: 3.394721
+  duration_ms: 5.321127
   type: 'test'
   ...
 # Subtest: V4 real handler logic: swipe, picker, confirmation and filter centering
 ok 13 - V4 real handler logic: swipe, picker, confirmation and filter centering
   ---
-  duration_ms: 20.144632
+  duration_ms: 16.132836
   type: 'test'
   ...
 # Subtest: V5 installation gate and permission state
 ok 14 - V5 installation gate and permission state
   ---
-  duration_ms: 5.038031
+  duration_ms: 3.959931
   type: 'test'
   ...
 # Subtest: V5 motion, reminders and compact UI hooks
 ok 15 - V5 motion, reminders and compact UI hooks
   ---
-  duration_ms: 1.175006
+  duration_ms: 1.488387
+  type: 'test'
+  ...
+# Subtest: local save is immediate, shows spinner and queues a 120ms upload
+ok 16 - local save is immediate, shows spinner and queues a 120ms upload
+  ---
+  duration_ms: 7.327091
+  type: 'test'
+  ...
+# Subtest: dirty save uses one CAS request before jobs, then reports success
+ok 17 - dirty save uses one CAS request before jobs, then reports success
+  ---
+  duration_ms: 19.475869
+  type: 'test'
+  ...
+# Subtest: offline saves remain dirty and retry after reconnect
+ok 18 - offline saves remain dirty and retry after reconnect
+  ---
+  duration_ms: 3.654843
+  type: 'test'
+  ...
+# Subtest: a stale revision fetches conflict data without overwriting it
+ok 19 - a stale revision fetches conflict data without overwriting it
+  ---
+  duration_ms: 1.461536
+  type: 'test'
+  ...
+# Subtest: edit during upload is saved in a new revision, not marked as synchronized
+ok 20 - edit during upload is saved in a new revision, not marked as synchronized
+  ---
+  duration_ms: 2.273317
+  type: 'test'
+  ...
+# Subtest: job failure never reports full success and schedules a retry
+ok 21 - job failure never reports full success and schedules a retry
+  ---
+  duration_ms: 1.722759
+  type: 'test'
+  ...
+# Subtest: indicator lives outside animated main and cache is versioned
+ok 22 - indicator lives outside animated main and cache is versioned
+  ---
+  duration_ms: 0.550827
   type: 'test'
   ...
 # Subtest: Google PKCE start and callback: server stores proof hash, callback has no token
-ok 16 - Google PKCE start and callback: server stores proof hash, callback has no token
+ok 23 - Google PKCE start and callback: server stores proof hash, callback has no token
   ---
-  duration_ms: 22.262314
+  duration_ms: 20.374159
   type: 'test'
   ...
 # Subtest: OAuth polling rejects wrong proof and exchanges code only with verifier
-ok 17 - OAuth polling rejects wrong proof and exchanges code only with verifier
+ok 24 - OAuth polling rejects wrong proof and exchanges code only with verifier
   ---
-  duration_ms: 2.064673
+  duration_ms: 1.940326
   type: 'test'
   ...
 # Subtest: Cloud data uses the user JWT, not service role; stale write returns 409
-ok 18 - Cloud data uses the user JWT, not service role; stale write returns 409
+ok 25 - Cloud data uses the user JWT, not service role; stale write returns 409
   ---
-  duration_ms: 2.323191
+  duration_ms: 2.30217
   type: 'test'
   ...
 # Subtest: API rejects missing authentication, cross-origin writes and bad cron secret
-ok 19 - API rejects missing authentication, cross-origin writes and bad cron secret
+ok 26 - API rejects missing authentication, cross-origin writes and bad cron secret
   ---
-  duration_ms: 0.408975
+  duration_ms: 0.307933
   type: 'test'
   ...
 # Subtest: Push sync validates user and device, sanitizes future jobs and passes cloud revision
-ok 20 - Push sync validates user and device, sanitizes future jobs and passes cloud revision
+ok 27 - Push sync validates user and device, sanitizes future jobs and passes cloud revision
   ---
-  duration_ms: 1.400104
+  duration_ms: 1.27753
   type: 'test'
   ...
 # Subtest: Client snapshot excludes tokens, subscriptions and per-device running timer
-ok 21 - Client snapshot excludes tokens, subscriptions and per-device running timer
+ok 28 - Client snapshot excludes tokens, subscriptions and per-device running timer
   ---
-  duration_ms: 5.941278
+  duration_ms: 5.561288
   type: 'test'
   ...
 # Subtest: Deploy configuration and SQL security hooks
-ok 22 - Deploy configuration and SQL security hooks
+ok 29 - Deploy configuration and SQL security hooks
   ---
-  duration_ms: 0.694914
+  duration_ms: 0.632
   type: 'test'
   ...
-1..22
-# tests 22
+1..29
+# tests 29
 # suites 0
-# pass 22
+# pass 29
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 330.304561
-
-Browser E2E: attempted Chromium with mobile viewport and mocked HTTPS routing; navigation blocked by administrator (ERR_BLOCKED_BY_ADMINISTRATOR). No real Safari/Google OAuth/Web Push validation performed.
+# duration_ms 322.239475

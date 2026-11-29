@@ -156,3 +156,17 @@ dialog{transition:none;transform:none;opacity:1}dialog[open]{animation:np-dialog
 @media(prefers-reduced-motion:reduce){dialog[open],dialog.note-editor[open],dialog[open]::backdrop,#splash img{animation:none!important}#splash{transition:none!important}}
 
 #modal:not(.note-editor) #modalContent{overflow:visible}
+
+/* v5.3: non-blocking sync feedback, outside animated pages and the floating add button. */
+#sync-indicator{position:fixed;left:calc(250px + 18px);bottom:28px;z-index:10;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 100px);padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 3px 12px #4c2a1710;font-size:12px;font-weight:600;color:var(--muted);pointer-events:none;line-height:1.3}
+body:not([data-mode=app]) #sync-indicator{display:none!important}
+.sync-symbol{width:14px;height:14px;flex:0 0 14px;display:grid;place-items:center;font-size:13px;font-weight:700}
+#sync-indicator[data-phase=busy] .sync-symbol{border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:np-sync-spin .75s linear infinite}
+#sync-indicator[data-phase=done]{color:var(--green)}
+#sync-indicator[data-phase=done] .sync-symbol::before{content:'✓'}
+#sync-indicator[data-phase=error]{color:var(--brand-dark)}
+#sync-indicator[data-phase=error] .sync-symbol::before{content:'!'}
+#sync-indicator[data-phase=offline] .sync-symbol::before{content:'↯'}
+@keyframes np-sync-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){#sync-indicator{left:calc(12px + env(safe-area-inset-left));bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 88px)}}
+@media(prefers-reduced-motion:reduce){#sync-indicator[data-phase=busy] .sync-symbol{animation:none}}

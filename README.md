@@ -1,4 +1,4 @@
-# NỘI+ 5.2 – Vercel Edition
+# NỘI+ 5.3 – Vercel Edition
 
 Bản chuyển đổi từ NỘI+ v5. Giữ giao diện compact, animation, PWA-only, splash, onboarding, GPA NEU/HUST, deadline, thời khóa biểu, chi tiêu, ghi chú, Pomodoro và Coming soon. Đăng nhập Google là bắt buộc khi sử dụng app đã cài lần đầu. Phiên đã đăng nhập có cache cục bộ để dùng offline.
 
@@ -132,3 +132,14 @@ Kiểm thử trong môi trường bàn giao: `npm run build`, 18/18 bài Node te
 - Google OAuth giữ nguyên PKCE/kiểm tra proof. Chuẩn bị link tự động, polling sau khi người dùng mở Google, thiết lập tên/trường một bước; hướng dẫn đầy đủ vẫn trong Cá nhân.
 - Sau khi push GitHub và Vercel Ready, đóng app, mở lại khi có mạng; nếu vẫn dùng cache cũ, mở lại lần nữa để Service Worker `noiplus-v52` kiểm soát. Không gỡ app hoặc xóa dữ liệu nếu chưa sao lưu/đồng bộ.
 - Kiểm tra trên iPhone thật: mở/đóng form deadline nhiều lần, nhập ngày/giờ, chuyển Deadline ↔ Lịch học nhanh, thử các popup cài đặt và xác nhận nút + đứng yên. Kiểm tra đăng nhập Google từ một tài khoản thử nghiệm, quay lại app, chọn trường, cấp quyền thông báo và đồng bộ.
+
+## v5.3 – Đồng bộ nhanh và trạng thái đồng bộ
+
+- Khi lưu dữ liệu, ghi vào cache riêng của tài khoản ngay rồi đợi 120ms để gộp thay đổi (trước đây 850ms). Ghi cloud trực tiếp bằng CAS `np_save` hiện có, bỏ lượt đọc trước khi ghi; nếu revision không khớp thì vẫn yêu cầu chọn bản dữ liệu.
+- Gửi lịch nhắc sau khi ghi cloud thành công. Vòng xoay ở góc dưới trái, không khóa thao tác. Chỉ báo hoàn tất khi cả dữ liệu và lịch nhắc đã được máy chủ xác nhận; trong ghi chú dùng trạng thái trên thanh công cụ.
+- Nếu mất mạng, vẫn lưu cục bộ; thử đồng bộ khi kết nối lại. Khi API lỗi, thử lại sau 3/10/30 giây, khi mở app hoặc kiểm tra định kỳ. Nếu xung đột revision phải chọn bản giữ lại.
+- Kiểm tra revision mỗi 10 giây khi ứng dụng đang mở, có mạng và không chỉnh sửa trong popup. Không phải realtime socket. Tần suất kiểm tra tăng so với v5.2, cần theo dõi hạn mức Vercel/Supabase.
+- Khi app chuyển nền, cố gắng gửi ngay phần đang chờ; hệ điều hành có thể dừng request, nên đợi báo Đã đồng bộ trước khi vuốt tắt, nhất là khi vừa đặt lịch nhắc. Không đổi Cron mỗi phút.
+- Không cần chạy lại SQL, đổi domain, VAPID hay biến môi trường. Thay source code, push GitHub, đợi Vercel Ready, đóng và mở app để tải service worker `noiplus-v53`.
+- Kiểm thử thực tế: tạo deadline, thấy spinner và dấu tích; sửa trên máy A, mở máy B cùng tài khoản và kiểm tra cập nhật; bật chế độ máy bay, sửa rồi nối mạng; đặt lịch nhắc, đợi xác nhận rồi vuốt tắt app. Kiểm tra quota và độ trễ thực tế.
+- Giữ nguyên cơ chế snapshot, giới hạn dung lượng và xử lý xung đột v5.2. Chưa kiểm thử với deployment production hoặc iOS thật.
